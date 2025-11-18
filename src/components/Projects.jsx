@@ -36,7 +36,7 @@ function Projects() {
     >
       <h2 className="text-3xl font-bold text-accent mb-6">Projects</h2>
       <p className="text-lg max-w-2xl mx-auto mb-6">
-        Let's Collaborate! I'm open to exciting projects.{" "}
+        Here are a few projects I've worked on recently. Want to see more?{" "}
         <a
           href="https://github.com/marzanoo"
           target="_blank"
@@ -49,24 +49,29 @@ function Projects() {
       </p>
       <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
         {projects.map((project, index) => (
-          <Motion.a
+          <Motion.div
             key={index}
-            href={project.link}
-            target="_blank"
-            rel="noopener noreferrer"
-            whileHover={{ scale: 1.05, rotate: 1 }}
-            className="bg-primary p-6 rounded-lg cursor-pointer shadow-lg overflow-hidden"
+            whileHover={{ y: -5 }}
+            className="bg-white dark:bg-gray-800 p-6 rounded-lg shadow-lg"
           >
             <img
               src={project.image}
               alt={`${project.name} screenshot`}
               className="w-full h-40 object-cover mb-4 rounded"
             />
-            <h3 className="text-xl font-semibold text-accent">
+            <h3 className="text-xl font-semibold text-accent mb-2">
               {project.name}
             </h3>
-            <p className="text-sm mt-2">{project.description}</p>
-          </Motion.a>
+            <p className="text-sm mb-4">{project.description}</p>
+            <a
+              href={project.link}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="text-primary hover:underline"
+            >
+              View Project
+            </a>
+          </Motion.div>
         ))}
       </div>
     </Motion.section>
